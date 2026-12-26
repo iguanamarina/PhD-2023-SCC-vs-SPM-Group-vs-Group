@@ -20,7 +20,7 @@
 ### ==================================================== ###
 
 #* Set working directory
-setwd("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group")
+setwd("~/GitHub/tesis-scc-spm-grupos-2023")
 
 #* Options
 options(scipen = 6, digits = 4)
@@ -614,7 +614,7 @@ library(readr)
 library(dplyr)
 
 # Load custom triplet builder
-source("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/Contrastes de Hipótesis/generateCompareRTriplets.R")
+source("~/GitHub/tesis-scc-spm-grupos-2023/Contrastes de Hipótesis/generateCompareRTriplets.R")
 
 # Define key paths and voxel grid
 maskPath <- "Auxiliary Files/new_mask.nii"
@@ -824,7 +824,7 @@ pvalTable <- pvalTable %>%
 # Save results
 write_csv(pvalTable, "z35/results/pvalue_table_compareR.csv")
 saveRDS(pvalTable, "z35/results/pvalue_table_compareR.RDS")
-pvalue_table_compareR <- readRDS("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/z35/results/pvalue_table_compareR.RDS")
+pvalue_table_compareR <- readRDS("~/GitHub/tesis-scc-spm-grupos-2023/z35/results/pvalue_table_compareR.RDS")
 
 # Función para imprimir resumen de resultados para una fila de pvalTable
 print_summary <- function(data, region_value, roi_value) {
@@ -869,9 +869,9 @@ for (i in seq_len(nrow(pvalue_table_compareR))) {
 ### ==================================================== ###
 
 # Load data (summary and full evaluation)
-referencia <- readRDS(paste0("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/z", 
+referencia <- readRDS(paste0("~/GitHub/tesis-scc-spm-grupos-2023/z", 
                              as.numeric(paramZ), "/results/SCC_vs_SPM.RDS"))
-table <- readRDS(paste0("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/z", 
+table <- readRDS(paste0("~/GitHub/tesis-scc-spm-grupos-2023/z", 
                         as.numeric(paramZ), "/results/SCC_vs_SPM_complete.RDS"))
 
 # Load necessary packages
@@ -883,7 +883,7 @@ library(viridis)
 library(dotwhisker)
 
 # Set save directory
-setwd(paste0("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/z", as.numeric(paramZ), "/Figures"))
+setwd(paste0("~/GitHub/tesis-scc-spm-grupos-2023/z", as.numeric(paramZ), "/Figures"))
 
 ### ----------------------------------------------------------------
 ### Sensitivity, Specificity, PPV, NPV across all filtered regions with asterisks
@@ -1033,7 +1033,7 @@ plot_metric_boxplot <- function(pval_data,
 }
 
 # Set wd() for figure export
-setwd("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/z35/Figures")
+setwd("~/GitHub/tesis-scc-spm-grupos-2023/z35/Figures")
 
 # Create all 4 plots:
 
@@ -1334,7 +1334,7 @@ heatmap_ppv_facet <- ggplot(referencia, aes(x = factor(roi), y = region, fill = 
 ### ==================================================== ###
 
 # Load custom visualization helpers
-setwd("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group")
+setwd("~/GitHub/tesis-scc-spm-grupos-2023")
 source("Visualization Functions.R")
 
 template <- system.file("extdata", "syntheticControl1.nii.gz", package = "neuroSCC")
@@ -1342,18 +1342,18 @@ dims <- neuroSCC::getDimensions(template)
 Z <- as.matrix(expand.grid(y = 1:dims$yDim, x = 1:dims$xDim)[, c(2, 1)])
 
 # Load SCC objects if not already loaded
-load("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/z35/SCC_CN.RData")
+load("~/GitHub/tesis-scc-spm-grupos-2023/z35/SCC_CN.RData")
 load("z35/SCC_roiAD_1.RData")
 load("z35/SCC_w32_4.RData")
 load("z35/results/SCC_COMP_w32_1.RData")
 load("z35/results/SCC_COMP_w214_4.RData") # example alternative
 
 # Set working directory for saving figures
-setwd(paste0("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/z", as.numeric(paramZ), "/Figures"))
+setwd(paste0("~/GitHub/tesis-scc-spm-grupos-2023/z", as.numeric(paramZ), "/Figures"))
 
 # Example 1: Visualize SCC for a Control group (one-group SCC)
 
-oneGroupSCC <- readRDS("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/oneGroupSCC.rds")
+oneGroupSCC <- readRDS("~/GitHub/tesis-scc-spm-grupos-2023/oneGroupSCC.rds")
 
 plotSCCpanel(
   scc = oneGroupSCC,                     # Alternative: SCC_AD
@@ -1387,7 +1387,7 @@ plotSCCcomparisonPanel(
 
 # Load the background template and control matrix if needed
 roiFile <- "Auxiliary Files/new_mask.nii"  # or another mask if you want
-load("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group/z35/SCC_CN.RData")    # or load directly if not present
+load("~/GitHub/tesis-scc-spm-grupos-2023/z35/SCC_CN.RData")    # or load directly if not present
 
 # Load ROI points
 roiPoints <- neuroSCC::processROIs(

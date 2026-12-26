@@ -21,7 +21,7 @@
 ### ==================================================== ###
 
 # Set project working directory
-setwd("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group")
+setwd("~/GitHub/tesis-scc-spm-grupos-2023")
 
 # -------------------------------
 # CRAN Packages
@@ -267,7 +267,7 @@ dims <- neuroSCC::getDimensions(template)
 Z <- as.matrix(expand.grid(y = 1:dims$yDim, x = 1:dims$xDim)[, c(2, 1)])
 
 # Ensure we’re in project root before saving
-setwd("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group")
+setwd("~/GitHub/tesis-scc-spm-grupos-2023")
 
 # ---- Control Group ----
 if (!file.exists(sccCNPath)) {
@@ -398,7 +398,7 @@ plotSCCpanel(sccAD, title = "AD Subject")
 sccComparisonPath <- "z35/results/SCC_Comparison_AD_vs_CN.RDS"
 
 # Ensure project root working directory
-setwd("~/GitHub/PhD-2023-SCC-vs-SPM-Group-vs-Group")
+setwd("~/GitHub/tesis-scc-spm-grupos-2023")
 
 # Compute coordinate matrix Z
 template <- "Auxiliary Files/new_mask.nii"
